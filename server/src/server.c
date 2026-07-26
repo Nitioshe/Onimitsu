@@ -235,9 +235,9 @@ int server_start(uint16_t port)
         /*
          * Ajout au manager
          */
-        client_manager_add(
+        /*client_manager_add(
             &server.clients,
-            client);
+            client);*/
 
 
 

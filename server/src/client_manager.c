@@ -27,8 +27,19 @@ int client_manager_add(
         return -1;
 
 
-    pthread_mutex_lock(
-        &manager->mutex);
+    pthread_mutex_lock(&manager->mutex);
+
+        /* Vérifie si le client est déjà présent */
+    for(int i = 0; i < manager->count; i++){
+        if(manager->clients[i] == client)
+        {
+            pthread_mutex_unlock(&manager->mutex);
+            printf("[CLIENT MANAGER] %s already registered\n",
+                   client->username);
+
+            return 0;
+        }
+    }
 
 
     if(manager->count >= MAX_CLIENTS)

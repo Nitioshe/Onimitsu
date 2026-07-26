@@ -18,9 +18,8 @@ typedef struct
 } ClientConfig;
 
 
+int config_load(ClientConfig *config);
 
-int config_load(
-    ClientConfig *config);
-
+int config_save(ClientConfig *config);
 
 #endif

@@ -9,12 +9,67 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <stdlib.h>
+#include <getopt.h>
 
 
-int main()
+static void print_help(void) {
+
+    printf("Onimitsu Client\n\n");
+
+    printf("Usage:\n");
+    printf("  onimitsu_client [options]\n\n");
+
+    printf("Options:\n");
+    printf("  --help               Show this help\n");
+    printf("  --setip <IP>         Change server IP\n");
+    printf("  --setport <PORT>     Change server port\n");
+}
+
+int main(int argc, char *argv[])
 {
     ClientConfig config;
     config_load(&config);
+
+    static struct option options[] = {
+
+        {"help",    no_argument,       0, 'h'},
+        {"setip",   required_argument, 0, 'i'},
+        {"setport", required_argument, 0, 'p'},
+        {0,0,0,0}
+    };
+
+    int opt;
+
+    while((opt = getopt_long(argc, argv, "", options, NULL)) != -1) {
+
+        switch(opt){
+            case 'h':
+                print_help();
+                return 0;
+            
+            case 'i':
+                strncpy(config.host, optarg, sizeof(config.host)-1);
+
+                config_save(&config);
+
+                printf("Server IP updated to %s\n", config.host);
+
+                return 0;
+            
+            case 'p':
+                config.port = atoi(optarg);
+
+                config_save(&config);
+
+                printf("Server port updated to %d\n", config.port);
+
+                return 0;
+
+            default:
+                return 1;
+        }
+    }
 
     OnimitsuClient client;
 

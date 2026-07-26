@@ -61,3 +61,27 @@ int config_load(
 
     return 0;
 }
+
+int config_save(ClientConfig *config)
+{
+    FILE *file =
+        fopen(CONFIG_FILE, "w");
+
+    if(!file)
+        return -1;
+
+    fprintf(file,
+            "[SERVER]\n\n");
+
+    fprintf(file,
+            "host=%s\n",
+            config->host);
+
+    fprintf(file,
+            "port=%d\n",
+            config->port);
+
+    fclose(file);
+
+    return 0;
+}
