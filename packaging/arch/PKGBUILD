@@ -1,30 +1,49 @@
+# Maintainer: JulithEry <julith.dev@gmail.com>
+
 pkgname=onimitsu
-pkgver=0.1
+pkgver=0.1.0
 pkgrel=1
-pkgdesc="ONIMITSU term message client"
+pkgdesc="Term messenger written in C"
 arch=('x86_64')
+url="https://github.com/Nitioshe/Onimitsu"
 license=('MIT')
 
+depends=(
+    'glibc'
+)
 
-build()
-{
+makedepends=(
+    'cmake'
+    'make'
+    'gcc'
+)
+
+source=(
+    "$pkgname-$pkgver.tar.gz"
+)
+
+sha256sums=(
+    'SKIP'
+)
+
+
+build() {
+    cd "$srcdir/Onimitsu"
+
     mkdir -p build
-
     cd build
 
-    cmake ..
+    cmake \
+        .. \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
 
-    make
+    make -j$(nproc)
 }
 
 
-package()
-{
-    install -Dm755 \
-        build/onimitsu_client \
-        "$pkgdir/usr/bin/onimitsu"
+package() {
+    cd "$srcdir/Onimitsu/build"
 
-    install -Dm644 \
-        client/config/client.conf \
-        "$pkgdir/etc/onimitsu/client.conf"
+    make DESTDIR="$pkgdir" install
 }
