@@ -1,0 +1,45 @@
+# Dossiers
+
+/packaging/
+/Distrib/
+
+# Build
+/build/
+/obj-*/
+/cmake-build-*/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+install_manifest.txt
+
+# Debian
+*.deb
+*.dsc
+*.changes
+*.buildinfo
+*.build
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.orig.tar.*
+*.debian.tar.*
+*.ddeb
+*.dbgsym
+
+# Archives
+*.zip
+*.tar
+
+# Editors
+.vscode/
+.idea/
+
+# Misc
+*.o
+*.a
+*.so
+*.swp
+*~
