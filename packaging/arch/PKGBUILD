@@ -1,7 +1,7 @@
 # Maintainer: JulithEry <julith.dev@gmail.com>
 
 pkgname=onimitsu
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Term messenger written in C"
 arch=('x86_64')

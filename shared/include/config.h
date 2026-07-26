@@ -1,7 +1,7 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define ONIMITSU_VERSION "0.1"
+#define ONIMITSU_VERSION "0.1.1"
 
 /*
  * Config chemin
