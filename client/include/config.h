@@ -1,3 +1,6 @@
+
+#include "client.h"
+
 #ifndef ONIMITSU_CONFIG_H
 #define ONIMITSU_CONFIG_H
 
@@ -9,17 +12,20 @@
 #define DEFAULT_PORT 4242
 
 
+
 typedef struct
 {
     char host[64];
 
     int port;
 
+    char username[MAX_USERNAME_LENGTH];
+
 } ClientConfig;
 
 
-int config_load(ClientConfig *config);
+int config_load(ClientConfig *config, const char *filename);
 
-int config_save(ClientConfig *config);
+int config_save(ClientConfig *config, const char *filename);
 
 #endif

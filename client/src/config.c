@@ -6,7 +6,8 @@
 
 
 int config_load(
-    ClientConfig *config)
+    ClientConfig *config,
+    const char *filename)
 {
     strcpy(config->host,
            DEFAULT_HOST);
@@ -17,9 +18,7 @@ int config_load(
 
 
 
-    FILE *file =
-        fopen(CONFIG_FILE,
-              "r");
+    FILE *file = fopen(filename, "r");
 
 
     if(!file)
@@ -53,6 +52,15 @@ int config_load(
                    "%d",
                    &config->port);
         }
+    
+        if(strncmp(line,
+                    "username=",
+                    9) == 0)
+        {
+            sscanf(line + 9,
+                "%63s",
+                config->username);
+        }
     }
 
 
@@ -62,10 +70,12 @@ int config_load(
     return 0;
 }
 
-int config_save(ClientConfig *config)
+int config_save(
+    ClientConfig *config,
+    const char *filename)
 {
     FILE *file =
-        fopen(CONFIG_FILE, "w");
+        fopen(filename, "w");
 
     if(!file)
         return -1;
@@ -80,6 +90,13 @@ int config_save(ClientConfig *config)
     fprintf(file,
             "port=%d\n",
             config->port);
+
+    fprintf(file,
+            "\n[CLIENT]\n\n");
+
+    fprintf(file,
+            "username=%s\n",
+            config->username);
 
     fclose(file);
 
