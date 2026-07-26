@@ -1,0 +1,30 @@
+pkgname=onimitsu
+pkgver=0.1
+pkgrel=1
+pkgdesc="ONIMITSU term message client"
+arch=('x86_64')
+license=('MIT')
+
+
+build()
+{
+    mkdir -p build
+
+    cd build
+
+    cmake ..
+
+    make
+}
+
+
+package()
+{
+    install -Dm755 \
+        build/onimitsu_client \
+        "$pkgdir/usr/bin/onimitsu"
+
+    install -Dm644 \
+        client/config/client.conf \
+        "$pkgdir/etc/onimitsu/client.conf"
+}

@@ -1,0 +1,5 @@
+build/onimitsu_client usr/bin
+build/onimitsu_server usr/bin
+
+client/config/client.conf etc/onimitsu
+server/config/server.conf etc/onimitsu

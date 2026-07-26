@@ -1,0 +1,11 @@
+Source: onimitsu
+Section: net
+Priority: optional
+Maintainer: Julith <julith@example.com>
+Build-Depends: debhelper-compat (= 13), cmake, build-essential
+Standards-Version: 4.6.2
+
+Package: onimitsu
+Architecture: amd64
+Description: ONIMITSU term messenger
+ Terminal based instant messaging client and server.

@@ -1,0 +1,15 @@
+#!/bin/sh
+
+set -e
+
+
+mkdir -p /var/log/onimitsu
+
+
+chmod 755 /var/log/onimitsu
+
+
+echo "[ONIMITSU] Installation completed"
+
+
+exit 0

@@ -1,0 +1,20 @@
+[Unit]
+
+Description=ONIMITSU Term Messaging Server
+After=network.target
+
+
+
+[Service]
+
+ExecStart=/usr/bin/onimitsu-server
+
+Restart=always
+
+User=onimitsu
+
+
+
+[Install]
+
+WantedBy=multi-user.target

@@ -1,6 +1,6 @@
-# Dossiers
+.gitignore
 
-/packaging/
+# Dossiers
 /Distrib/
 
 # Build
