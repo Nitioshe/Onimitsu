@@ -62,7 +62,7 @@ sudo dnf install gcc gcc-c++ cmake make
 Clone the repository.
 
 ```bash
-git clone https://github.com/<username>/Onimitsu.git
+git clone https://github.com/Nitioshe/Onimitsu.git
 cd Onimitsu
 ```
 
@@ -167,8 +167,15 @@ makepkg -si
 Example:
 
 ```ini
-HOST=127.0.0.1
-PORT=4242
+[SERVER]
+
+host=127.0.0.1
+port=4242
+
+
+[CLIENT]
+
+username=
 ```
 
 ---
@@ -209,10 +216,12 @@ onimitsu_client
 ```
 Onimitsu/
 ├── client/
+│   ├── config/
 │   ├── include/
 │   └── src/
 │
 ├── server/
+│   ├── config/
 │   ├── include/
 │   └── src/
 │
